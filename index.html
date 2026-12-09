@@ -589,8 +589,6 @@
     topic: "personal-site.inquiry.topic",
     memo:  "personal-site.inquiry.memo"
   };
-  function store(k, v){ try{ localStorage.setItem(k, v); }catch(e){} }
-  function read(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
   function drop(k){ try{ localStorage.removeItem(k); }catch(e){} }
 
   var nameEl  = document.getElementById("f-name");
@@ -655,24 +653,25 @@
     return v;
   }
 
-  /* 저장된 값 복원 (불러올 때 쓰지는 않는다) */
-  (function restore(){
-    var n = read(KEYS.name), p = read(KEYS.phone), m = read(KEYS.memo), t = read(KEYS.topic);
-    if (n) nameEl.value = n;
-    if (p) phoneEl.value = p;
-    if (m) memoEl.value = m;
-    if (t && chips.some(function(c){ return c.getAttribute("data-value") === t; })) topic = t;
+  /* 고객용 문의 폼은 아무것도 기억하지 않는다.
+     예전 버전이 저장해 둔 값이 있으면 한 번 지우고, 늘 빈 상태로 시작한다. */
+  (function clearSaved(){
+    Object.keys(KEYS).forEach(function(k){ drop(KEYS[k]); });
+    nameEl.value = "";
+    phoneEl.value = "";
+    memoEl.value = "";
+    topic = "";
     refresh();
   })();
 
   document.getElementById("inquiryForm").addEventListener("submit", function(e){ e.preventDefault(); });
 
-  nameEl.addEventListener("input", function(){ store(KEYS.name, nameEl.value); syncSms(); });
-  memoEl.addEventListener("input", function(){ store(KEYS.memo, memoEl.value); syncSms(); });
-  phoneEl.addEventListener("input", function(){ store(KEYS.phone, phoneEl.value); syncSms(); });
+  nameEl.addEventListener("input", syncSms);
+  memoEl.addEventListener("input", syncSms);
+  phoneEl.addEventListener("input", syncSms);
   phoneEl.addEventListener("blur", function(){
     var f = formatPhone(phoneEl.value.trim());
-    if (f !== phoneEl.value){ phoneEl.value = f; store(KEYS.phone, f); }
+    if (f !== phoneEl.value) phoneEl.value = f;
     syncSms();
   });
 
@@ -680,7 +679,6 @@
     chip.addEventListener("click", function(){
       var v = chip.getAttribute("data-value");
       topic = (topic === v) ? "" : v;
-      if (topic) store(KEYS.topic, topic); else drop(KEYS.topic);
       refresh();
       setStatus(topic ? "‘" + topic + "’ 분야를 선택했습니다." : DEFAULT_MSG);
     });
@@ -690,7 +688,6 @@
   [].slice.call(document.querySelectorAll(".concern")).forEach(function(btn){
     btn.addEventListener("click", function(){
       topic = btn.getAttribute("data-topic");
-      store(KEYS.topic, topic);
       refresh();
       contact.scrollIntoView({ behavior: "smooth", block: "start" });
       setStatus("‘" + topic + "’ 분야로 문의 칸을 준비했습니다. 성함과 연락처만 적어 주세요.", "ok");
