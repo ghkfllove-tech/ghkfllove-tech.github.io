@@ -1649,6 +1649,8 @@
 
   var SMS_NUMBER = "sms:01055510679";
   var IS_IOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
+  var NEED_MSG = "성함과 연락처를 먼저 입력해 주세요.";
+  var READY_MSG = "문자로 바로 보낼 수 있습니다. ‘문자로 바로 보내기’를 눌러 주세요.";
 
   function isReady(){
     return nameEl.value.trim().length > 0 && phoneEl.value.trim().length > 0;
@@ -1666,6 +1668,9 @@
     }else{
       smsBtn.href = SMS_NUMBER;
       smsBtn.setAttribute("aria-disabled", "true");
+    }
+    if (ready && statusEl.textContent === NEED_MSG){
+      setStatus(READY_MSG, "ok");
     }
     memoCount.textContent = String(memoEl.value.length);
   }
@@ -1788,7 +1793,7 @@
     if (missing){
       e.preventDefault();
       missing.focus();
-      setStatus("성함과 연락처를 먼저 입력해 주세요.", "warn");
+      setStatus(NEED_MSG, "warn");
       return;
     }
     setStatus("문자 앱이 열립니다. 보내기만 눌러 주세요.", "ok");
