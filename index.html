@@ -1030,6 +1030,19 @@
     line-height:1.6;
     color:var(--muted);
   }
+  .sms-fallback{
+    margin-top:10px;
+    padding:11px 12px;
+    background:var(--gold-tint);
+    border:1px solid var(--line);
+    font-size:12.5px;
+    line-height:1.6;
+    color:var(--slate);
+  }
+  .sms-fallback p{margin:0;}
+  .sms-fallback p + p{margin-top:3px;}
+  .sms-fallback b{color:var(--ink);font-variant-numeric:tabular-nums;}
+  .sms-fallback[hidden]{display:none;}
 
   .preview{
     margin-top:22px;
@@ -1598,6 +1611,10 @@
               </div>
             </div>
             <p class="status" id="status" role="status" aria-live="polite">성함과 연락처를 적어 두면 카카오톡·문자로 보낼 문의 문구가 준비됩니다.</p>
+            <div class="sms-fallback" id="smsFallback" hidden>
+              <p><b>문자 앱이 자동으로 열리지 않았습니다.</b> 받는 번호 <b>010-5551-0679</b>로 보내 주세요.</p>
+              <p>아래 ‘보낼 문의 문구’를 길게 눌러 복사한 뒤 문자에 붙여넣으면 됩니다.</p>
+            </div>
             <p class="form-hint">카카오톡·문자·전화 중 편한 방법으로 문의하세요. 문자 앱이 안 열리면 ‘문의 문구 복사’ 후 문자에 붙여넣어 보내 주세요.</p>
           </form>
 
@@ -1662,6 +1679,7 @@
   var copyBtn = document.getElementById("copyBtn");
   var clearBtn = document.getElementById("clearBtn");
   var statusEl = document.getElementById("status");
+  var smsFallback = document.getElementById("smsFallback");
   var requestBox = document.getElementById("requestBox");
 
   var topic = "";
@@ -1862,10 +1880,13 @@
       return;
     }
     setStatus("문자 앱이 열립니다. 내용을 확인하고 보내기만 눌러 주세요.", "ok");
+    smsFallback.hidden = true;
     var openedAt = Date.now();
     setTimeout(function(){
       if (document.visibilityState === "visible" && Date.now() - openedAt < 2400){
-        setStatus("문자 앱이 열리지 않으면 ‘문의 문구 복사’ 후 문자에 붙여넣어 보내 주세요.", "warn");
+        smsFallback.hidden = false;
+        selectBox();
+        setStatus("문자 앱이 열리지 않았습니다. 010-5551-0679로 아래 문구를 복사해 보내 주세요.", "warn");
       }
     }, 1200);
   });
@@ -1894,6 +1915,7 @@
     topic = "";
     chips.forEach(function(c){ c.setAttribute("aria-pressed", "false"); });
     [KEYS.name, KEYS.phone, KEYS.memo, KEYS.topic].forEach(drop);
+    smsFallback.hidden = true;
     memoCount.textContent = "0";
     refresh();
     setStatus("입력한 내용을 지웠습니다.");
