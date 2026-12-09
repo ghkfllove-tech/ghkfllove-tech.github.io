@@ -992,18 +992,29 @@
     white-space:nowrap;
   }
   .form-actions{
-    display:flex;
-    flex-wrap:wrap;
-    gap:8px;
+    display:block;
     margin-top:18px;
   }
-  .form-actions .btn{flex:1 1 auto;}
-  .form-actions #kakaoBtn{
-    flex:1 1 100%;
+  .form-actions > .btn{
+    width:100%;
     white-space:normal;
     text-align:center;
     line-height:1.35;
   }
+  .form-actions-row{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:8px;
+    margin-top:8px;
+  }
+  .form-actions-row .btn{
+    padding:12px 10px;
+    font-size:13.5px;
+    white-space:normal;
+    text-align:center;
+    line-height:1.35;
+  }
+  .form-actions-row .btn svg{width:14px;height:14px;}
   .status{
     min-height:1.2em;
     margin-top:10px;
@@ -1181,7 +1192,7 @@
           <ul class="plate-list">
             <li><span class="k">상담 분야</span><span class="v">보장 점검 · 청구 안내</span></li>
             <li><span class="k">연락처</span><span class="v"><a href="tel:01055510679">010-5551-0679</a></span></li>
-            <li><span class="k">상담</span><span class="v">전화 · 카카오톡</span></li>
+            <li><span class="k">상담</span><span class="v">전화 · 문자 · 카카오톡</span></li>
           </ul>
           <p class="plate-motto">증권에 적힌 그대로,<br>어려운 말은 쉬운 말로.</p>
         </aside>
@@ -1198,7 +1209,7 @@
         </div>
         <div>
           <div class="t">1:1 상담</div>
-          <div class="d">전화 · 카카오톡</div>
+          <div class="d">전화 · 문자 · 카카오톡</div>
         </div>
       </div>
     </div>
@@ -1507,8 +1518,8 @@
         <h2 id="contact-title">무료 보장점검 · 상담 문의</h2>
         <p class="lead">
           증권이나 가입설계서를 보내주시면 중복과 빈틈을 정리해 드립니다.
-          문의는 <strong>김민호 담당자</strong>가 <strong>카카오톡 오픈채팅</strong>과 <strong>전화 010-5551-0679</strong>로 직접 받습니다.
-          아래에 성함과 연락처를 적어 두고 <strong>카카오톡으로 바로 문의하기</strong>를 누르면 대화방이 바로 열리고, 적어 둔 내용은 복사되어 붙여넣기만 하면 됩니다.
+          문의는 <strong>김민호 담당자</strong>가 <strong>카카오톡 오픈채팅</strong>·<strong>문자</strong>·<strong>전화 010-5551-0679</strong>로 직접 받습니다.
+          아래에 성함과 연락처를 적어 두고 <strong>카카오톡·문자·전화 중 편한 방법</strong>을 누르면 됩니다. 카카오톡은 적어 둔 내용이 복사되어 대화방이 열리고, 문자는 내용이 채워진 문자창이 바로 열립니다.
         </p>
       </div>
 
@@ -1522,9 +1533,9 @@
           </ul>
 
           <div class="call-block">
-            <span class="k">전화 · 카카오톡 상담</span>
+            <span class="k">전화 · 문자 · 카카오톡 상담</span>
             <a class="tel" href="tel:01055510679">010-5551-0679</a>
-            <p class="hint">김민호 담당자<br>통화가 어려우면 <a href="https://open.kakao.com/o/sp3ojJ0i" target="_blank" rel="noopener noreferrer">카카오톡 오픈채팅</a>으로 남겨 주세요.</p>
+            <p class="hint">김민호 담당자<br>통화가 어려우면 <a href="sms:01055510679">문자</a> 또는 <a href="https://open.kakao.com/o/sp3ojJ0i" target="_blank" rel="noopener noreferrer">카카오톡 오픈채팅</a>으로 남겨 주세요.</p>
           </div>
         </div>
 
@@ -1534,7 +1545,7 @@
           <p class="form-to">
             보내는 곳 <b>김민호 담당자</b>
             <a class="tel-link" href="tel:01055510679">010-5551-0679</a>
-            <span class="ways">카카오톡 · 전화</span>
+            <span class="ways">카카오톡 · 문자 · 전화</span>
           </p>
 
           <form id="inquiryForm" novalidate>
@@ -1570,24 +1581,30 @@
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M20 11.5a8 8 0 0 1-11.6 7.1L4 20l1.4-4.2A8 8 0 1 1 20 11.5z" stroke-linejoin="round"/><path d="M8.5 9.5h7M8.5 13h4.5" stroke-linecap="round"/></svg>
                 카카오톡으로 바로 문의하기
               </a>
-              <button type="button" class="btn btn-ghost" id="copyBtn" disabled>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.5"/><path d="M6 15H5.5A1.5 1.5 0 0 1 4 13.5v-8A1.5 1.5 0 0 1 5.5 4h8A1.5 1.5 0 0 1 15 5.5V6" stroke-linecap="round"/></svg>
-                문의 문구 복사
-              </button>
-              <a class="btn btn-ghost" href="tel:01055510679">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M6.5 3.5h3l1.5 4-2 1.3a12 12 0 0 0 6.2 6.2l1.3-2 4 1.5v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.5 5.7 2 2 0 0 1 6.5 3.5Z" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                전화 연결
-              </a>
-              <button type="button" class="btn btn-ghost" id="clearBtn">입력 지우기</button>
+              <div class="form-actions-row">
+                <a id="smsBtn" class="btn btn-ghost" href="sms:01055510679">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v7A2.5 2.5 0 0 1 17.5 16H9l-5 4V6.5Z" stroke-linejoin="round"/><path d="M8 8.5h8M8 11.5h5" stroke-linecap="round"/></svg>
+                  문자로 문의하기
+                </a>
+                <a class="btn btn-ghost" href="tel:01055510679">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M6.5 3.5h3l1.5 4-2 1.3a12 12 0 0 0 6.2 6.2l1.3-2 4 1.5v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.5 5.7 2 2 0 0 1 6.5 3.5Z" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  전화 연결
+                </a>
+                <button type="button" class="btn btn-ghost" id="copyBtn" disabled>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.5"/><path d="M6 15H5.5A1.5 1.5 0 0 1 4 13.5v-8A1.5 1.5 0 0 1 5.5 4h8A1.5 1.5 0 0 1 15 5.5V6" stroke-linecap="round"/></svg>
+                  문의 문구 복사
+                </button>
+                <button type="button" class="btn btn-ghost" id="clearBtn">입력 지우기</button>
+              </div>
             </div>
-            <p class="status" id="status" role="status" aria-live="polite">성함과 연락처를 적어 두면 문의 문구를 복사해 드립니다. 버튼을 누르면 카카오톡 오픈채팅이 열립니다.</p>
-            <p class="form-hint">카카오톡이 열리지 않으면 ‘문의 문구 복사’ 후 대화창에 붙여넣어 주세요. 전화는 010-5551-0679로 바로 걸립니다.</p>
+            <p class="status" id="status" role="status" aria-live="polite">성함과 연락처를 적어 두면 카카오톡·문자로 보낼 문의 문구가 준비됩니다.</p>
+            <p class="form-hint">카카오톡·문자·전화 중 편한 방법으로 문의하세요. 문자 앱이 안 열리면 ‘문의 문구 복사’ 후 문자에 붙여넣어 보내 주세요.</p>
           </form>
 
           <div class="preview">
             <div class="preview-head">
-              <span class="k">카카오톡에 붙여넣을 문의 문구</span>
-              <span class="h">카카오톡 대화창에 붙여넣을 수 있습니다</span>
+              <span class="k">카카오톡·문자에 붙여넣을 문의 문구</span>
+              <span class="h">카카오톡 대화창이나 문자에 붙여넣을 수 있습니다</span>
             </div>
             <pre class="request empty" id="requestBox" aria-label="문의 문구 미리보기"></pre>
           </div>
@@ -1641,6 +1658,7 @@
   var chips   = Array.prototype.slice.call(document.querySelectorAll("#topicChips .chip"));
   var memoCount = document.getElementById("memoCount");
   var kakaoBtn = document.getElementById("kakaoBtn");
+  var smsBtn  = document.getElementById("smsBtn");
   var copyBtn = document.getElementById("copyBtn");
   var clearBtn = document.getElementById("clearBtn");
   var statusEl = document.getElementById("status");
@@ -1667,7 +1685,11 @@
     return lines.join("\n");
   }
 
-  var DEFAULT_MSG = "성함과 연락처를 적어 두면 문의 문구를 복사해 드립니다. 버튼을 누르면 카카오톡 오픈채팅이 열립니다.";
+  var DEFAULT_MSG = "성함과 연락처를 적어 두면 카카오톡·문자로 보낼 문의 문구가 준비됩니다.";
+
+  var SMS_NUMBER = "sms:01055510679";
+  var IS_IOS = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+              (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
 
   function isReady(){
     return nameEl.value.trim().length > 0 && phoneEl.value.trim().length > 0;
@@ -1676,11 +1698,18 @@
   function refresh(){
     var text = buildText();
     var ready = isReady();
-    requestBox.textContent = ready ? text : "성함과 연락처를 입력하시면\n카카오톡에 붙여넣을 문의 문구가 여기에 정리됩니다.";
+    requestBox.textContent = ready ? text : "성함과 연락처를 입력하시면\n카카오톡·문자로 보낼 문의 문구가 여기에 정리됩니다.";
     requestBox.classList.toggle("empty", !ready);
     copyBtn.disabled = !ready;
+    if (ready){
+      smsBtn.href = SMS_NUMBER + (IS_IOS ? "&body=" : "?body=") + encodeURIComponent(text);
+      smsBtn.removeAttribute("aria-disabled");
+    }else{
+      smsBtn.href = SMS_NUMBER;
+      smsBtn.setAttribute("aria-disabled", "true");
+    }
     if (ready && statusEl.textContent === DEFAULT_MSG){
-      setStatus("문의 문구가 준비되었습니다. ‘카카오톡으로 바로 문의하기’를 누르면 복사되어 대화창이 열립니다.", "ok");
+      setStatus("문의 문구가 준비되었습니다. 카카오톡은 복사되어 대화방이, 문자는 내용이 채워진 문자창이 열립니다.", "ok");
     }
     memoCount.textContent = String(memoEl.value.length);
   }
@@ -1778,9 +1807,9 @@
       try{ copied = document.execCommand("copy"); }catch(e){ copied = false; }
     }
     if (copied){
-      setStatus("복사했습니다. 카카오톡 대화창에 붙여넣어 보내 주세요.", "ok");
+      setStatus("복사했습니다. 카카오톡 대화창이나 문자에 붙여넣어 보내 주세요.", "ok");
     }else{
-      setStatus("문구가 선택되어 있습니다. 길게 눌러 ‘복사’를 누른 뒤 카카오톡에 붙여넣어 주세요.", "warn");
+      setStatus("문구가 선택되어 있습니다. 길게 눌러 ‘복사’를 누른 뒤 카카오톡이나 문자에 붙여넣어 주세요.", "warn");
     }
     return copied;
   }
@@ -1789,7 +1818,7 @@
     var text = buildText();
     if (navigator.clipboard && navigator.clipboard.writeText){
       navigator.clipboard.writeText(text).then(function(){
-        setStatus("복사했습니다. 카카오톡 대화창에 붙여넣어 보내 주세요.", "ok");
+        setStatus("복사했습니다. 카카오톡 대화창이나 문자에 붙여넣어 보내 주세요.", "ok");
       }, copyLegacy);
       return;
     }
@@ -1818,6 +1847,27 @@
       return;
     }
     fallback();
+  });
+
+  /* ── 문자로 바로 문의 (김민호 담당자 010-5551-0679) ──────
+     링크 이동은 <a href>가 그대로 처리한다. 입력한 내용을 문자 본문으로 미리 채운다. */
+  smsBtn.addEventListener("click", function(e){
+    var missing = null;
+    if (!nameEl.value.trim()) missing = nameEl;
+    else if (!phoneEl.value.trim()) missing = phoneEl;
+    if (missing){
+      e.preventDefault();
+      missing.focus();
+      setStatus("문자로 보내려면 성함과 연락처를 먼저 입력해 주세요.", "warn");
+      return;
+    }
+    setStatus("문자 앱이 열립니다. 내용을 확인하고 보내기만 눌러 주세요.", "ok");
+    var openedAt = Date.now();
+    setTimeout(function(){
+      if (document.visibilityState === "visible" && Date.now() - openedAt < 2400){
+        setStatus("문자 앱이 열리지 않으면 ‘문의 문구 복사’ 후 문자에 붙여넣어 보내 주세요.", "warn");
+      }
+    }, 1200);
   });
 
   /* ── clear (two-step, no dialogs) ───── */
