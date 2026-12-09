@@ -1616,7 +1616,7 @@
             <p class="status" id="status" role="status" aria-live="polite">성함과 연락처를 적어 두면 카카오톡·문자로 보낼 문의 문구가 준비됩니다.</p>
             <div class="sms-fallback" id="smsFallback" hidden>
               <p><b>문자 앱이 자동으로 열리지 않았습니다.</b> 받는 번호 <b>010-5551-0679</b>로 보내 주세요.</p>
-              <p>아래 ‘보낼 문의 문구’를 길게 눌러 복사한 뒤 문자에 붙여넣으면 됩니다.</p>
+              <p id="smsFallbackHint">아래 ‘보낼 문의 문구’를 길게 눌러 복사한 뒤 문자에 붙여넣으면 됩니다.</p>
             </div>
             <p class="form-hint">카카오톡·문자·전화 중 편한 방법으로 문의하세요. 문자 앱이 안 열리면 ‘문의 문구 복사’ 후 문자에 붙여넣어 보내 주세요.</p>
           </form>
@@ -1683,6 +1683,7 @@
   var clearBtn = document.getElementById("clearBtn");
   var statusEl = document.getElementById("status");
   var smsFallback = document.getElementById("smsFallback");
+  var smsFallbackHint = document.getElementById("smsFallbackHint");
   var requestBox = document.getElementById("requestBox");
 
   var topic = "";
@@ -1716,19 +1717,27 @@
     return nameEl.value.trim().length > 0 && phoneEl.value.trim().length > 0;
   }
 
+  /* 문자 버튼: 네 칸 중 하나라도 적혀 있으면 그 내용을 본문으로 채운다. */
+  function hasAnything(){
+    return nameEl.value.trim().length > 0 ||
+           phoneEl.value.trim().length > 0 ||
+           topic.length > 0 ||
+           memoEl.value.trim().length > 0;
+  }
+
   function refresh(){
     var text = buildText();
     var ready = isReady();
     requestBox.textContent = ready ? text : "성함과 연락처를 입력하시면\n카카오톡·문자로 보낼 문의 문구가 여기에 정리됩니다.";
     requestBox.classList.toggle("empty", !ready);
     copyBtn.disabled = !ready;
-    if (ready){
+    /* 입력이 있으면 본문을 채우고, 아무것도 없으면 번호만으로 문자 앱을 바로 연다. */
+    if (hasAnything()){
       smsBtn.href = SMS_NUMBER + (IS_IOS ? "&body=" : "?body=") + encodeURIComponent(text);
-      smsBtn.removeAttribute("aria-disabled");
     }else{
       smsBtn.href = SMS_NUMBER;
-      smsBtn.setAttribute("aria-disabled", "true");
     }
+    smsBtn.removeAttribute("aria-disabled");
     if (ready && statusEl.textContent === DEFAULT_MSG){
       setStatus("문의 문구가 준비되었습니다. 카카오톡은 복사되어 대화방이, 문자는 내용이 채워진 문자창이 열립니다.", "ok");
     }
@@ -1872,24 +1881,26 @@
 
   /* ── 문자로 바로 문의 (김민호 담당자 010-5551-0679) ──────
      링크 이동은 <a href>가 그대로 처리한다. 입력한 내용을 문자 본문으로 미리 채운다. */
-  smsBtn.addEventListener("click", function(e){
-    var missing = null;
-    if (!nameEl.value.trim()) missing = nameEl;
-    else if (!phoneEl.value.trim()) missing = phoneEl;
-    if (missing){
-      e.preventDefault();
-      missing.focus();
-      setStatus("문자로 보내려면 성함과 연락처를 먼저 입력해 주세요.", "warn");
-      return;
+  smsBtn.addEventListener("click", function(){
+    /* 입력 여부와 관계없이 막지 않는다. 본문을 채웠는지에 따라 안내만 달라진다. */
+    var filled = hasAnything();
+    if (filled){
+      setStatus("문자 앱이 열립니다. 내용을 확인하고 보내기만 눌러 주세요.", "ok");
+    }else{
+      setStatus("문자 앱이 열립니다. 010-5551-0679로 보내 주세요.", "ok");
     }
-    setStatus("문자 앱이 열립니다. 내용을 확인하고 보내기만 눌러 주세요.", "ok");
     smsFallback.hidden = true;
     var openedAt = Date.now();
     setTimeout(function(){
       if (document.visibilityState === "visible" && Date.now() - openedAt < 2400){
         smsFallback.hidden = false;
-        selectBox();
-        setStatus("문자 앱이 열리지 않았습니다. 010-5551-0679로 아래 문구를 복사해 보내 주세요.", "warn");
+        smsFallbackHint.hidden = !filled;
+        if (filled){
+          selectBox();
+          setStatus("문자 앱이 열리지 않았습니다. 010-5551-0679로 아래 문구를 복사해 보내 주세요.", "warn");
+        }else{
+          setStatus("문자 앱이 열리지 않았습니다. 010-5551-0679로 문자를 보내 주세요.", "warn");
+        }
       }
     }, 1200);
   });
